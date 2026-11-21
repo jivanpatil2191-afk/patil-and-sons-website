@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Montserrat:wght@500;600;700;800;900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
+  @layer base {
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0A0D12;
+      color: #0d1c2d;
+    }
+    body {
+      overscroll-behavior: none;
+    }
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0D12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1E2633;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #DC2626;
+  }
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "slate-black": "#0A0D12",
+          "carbon-graphite": "#12161F",
+          "titanium-steel": "#475569",
+          "cold-slate": "#94A3B8",
+          "surface-clean": "#F8FAFC",
+          "canvas-white": "#FFFFFF",
+          "hairline-border": "#E2E8F0",
+          "precision-crimson": "#DC2626",
+          "racing-red-hover": "#B91C1C",
+          "primary": "#000000",
+          "primary-container": "#12161F",
+          "on-primary": "#ffffff",
+          "secondary": "#DC2626",
+          "secondary-container": "#B91C1C",
+          "on-secondary": "#ffffff",
+          "tertiary": "#0A0D12",
+          "tertiary-container": "#111827",
+          "on-tertiary": "#ffffff",
+          "surface": "#F8FAFC",
+          "surface-dim": "#E2E8F0",
+          "surface-bright": "#FFFFFF",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#F8FAFC",
+          "surface-container": "#F1F5F9",
+          "surface-container-high": "#E2E8F0",
+          "surface-container-highest": "#CBD5E1",
+          "on-surface": "#0d1c2d",
+          "on-surface-variant": "#475569",
+          "outline": "#64748B",
+          "outline-variant": "#CBD5E1",
+          "primary-fixed-dim": "#94A3B8",
+          "on-primary-container": "#94A3B8"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "sm": "0.125rem",
+          "md": "0.25rem",
+          "lg": "0.375rem",
+          "xl": "0.5rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin-mobile": "1.25rem",
+          "margin": "3rem",
+          "space-xs": "0.25rem",
+          "gutter": "1.5rem",
+          "space-xl": "2.5rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "space-lg": "1.5rem",
+          "gutter-mobile": "1rem"
+        },
+        "fontFamily": {
+          "headline-lg-mobile": ["Montserrat", "sans-serif"],
+          "body-lg": ["Inter", "sans-serif"],
+          "label-caps": ["Montserrat", "sans-serif"],
+          "body-sm": ["Inter", "sans-serif"],
+          "headline-md": ["Montserrat", "sans-serif"],
+          "display-hero": ["Montserrat", "sans-serif"],
+          "headline-lg": ["Montserrat", "sans-serif"],
+          "display-hero-mobile": ["Montserrat", "sans-serif"],
+          "label-mono": ["Space Mono", "monospace"],
+          "body-md": ["Inter", "sans-serif"],
+          "headline-sm": ["Montserrat", "sans-serif"]
+        },
+        "fontSize": {
+          "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+          "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+          "label-caps": ["11px", { "lineHeight": "14px", "letterSpacing": "0.12em", "fontWeight": "700" }],
+          "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+          "display-hero": ["54px", { "lineHeight": "62px", "letterSpacing": "0.06em", "fontWeight": "800" }],
+          "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+          "display-hero-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "0.05em", "fontWeight": "800" }],
+          "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+          "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+          "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "0.04em", "fontWeight": "700" }]
+        }
+      }
+    }
+  }
+</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-secondary selection:text-white"><header class="fixed top-0 left-0 right-0 z-50 bg-[#0A0D12]/95 backdrop-blur-md border-b border-[#232B3A] transition-all"><div class="h-20 max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><a class="flex items-center gap-3 group" data-path="home" href="#"><img alt="ROLLNEX Brand Logo" class="h-8 w-auto object-contain brightness-0 invert transition-transform group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrB5x85KfHmn_yIjQhlb1Np7IHlbDUdglrQrLergfiJ_LNwIfwUFAfBRDs_SWkbmosXOq8HpvMQ6g_fgcOSxAzP-7UnGrye0e5IUdOa2_uch8DfljEjS7RfdOWhMj8ReIDcQrHaScmxaKxdiPs_RDSfTstbyRg2tlnFnjHcO5eCxBA-vADoV86ZgurG8LgH9wwe4MSlMuYb1-2smmBgS3OUhuiiPdkqhQzgfrySwNDl5"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase text-white font-extrabold tracking-tight">ROLLNEX</span><span class="text-[9px] font-label-mono text-[#94A3B8] tracking-widest leading-none">PRECISION ROTATION</span></div></a><div class="hidden xl:flex items-center pl-space-md border-l border-[#232B3A]"><span class="font-label-mono text-[11px] text-[#94A3B8] uppercase tracking-widest flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>ISO 9001:2015 &amp; IATF 16949 COMPLIANT</span></div></div><nav class="hidden lg:flex items-center gap-space-lg h-full" data-active-classes="text-secondary border-b-2 border-secondary font-semibold"><a aria-current="page" class="h-full flex items-center font-label-caps text-label-caps uppercase transition-colors text-secondary border-b-2 border-secondary font-bold tracking-wider" data-path="home" href="#">Home</a><a class="h-full flex items-center font-label-caps text-label-caps uppercase text-[#94A3B8] hover:text-white transition-colors tracking-wider" data-path="about-us" href="#">About Us</a><a class="h-full flex items-center font-label-caps text-label-caps uppercase text-[#94A3B8] hover:text-white transition-colors tracking-wider" data-path="products" href="#product-portfolio">Products</a><a class="h-full flex items-center font-label-caps text-label-caps uppercase text-[#94A3B8] hover:text-white transition-colors tracking-wider" data-path="applications" href="#applications-section">Applications</a><a class="h-full flex items-center font-label-caps text-label-caps uppercase text-[#94A3B8] hover:text-white transition-colors tracking-wider" data-path="quality-assurance" href="#quality-specs">Quality Assurance</a><a class="h-full flex items-center font-label-caps text-label-caps uppercase text-[#94A3B8] hover:text-white transition-colors tracking-wider" data-path="contact-us" href="#contact-inquiry">Contact Us</a></nav><div class="flex items-center gap-space-md shrink-0"><div class="hidden md:flex flex-col items-end text-right pr-space-sm border-r border-[#232B3A]"><span class="font-label-caps text-[10px] text-[#94A3B8] uppercase tracking-widest">B2B CENTRAL HOTLINE</span><a class="font-label-mono text-label-mono text-white font-bold hover:text-secondary transition-colors" href="tel:020-67320448">020-67320448</a></div><a class="inline-flex items-center justify-center bg-secondary hover:bg-secondary-container text-white px-5 py-2.5 font-label-caps text-label-caps uppercase tracking-wider rounded-none transition-all shadow-[0_0_15px_rgba(220,38,38,0.35)] border border-secondary" data-path="get-a-quote" href="#contact-inquiry">Get a Quote</a><a class="w-9 h-9 rounded bg-[#12161F] hover:bg-[#1E2633] border border-[#232B3A] flex items-center justify-center shrink-0 text-white transition-colors" href="tel:+919890121333" title="Support Desk"><span class="material-symbols-outlined text-[18px]">support_agent</span></a></div></div></header><main class="w-full bg-[#0A0D12] text-white pt-20"><div class="flex flex-col w-full">
+<!-- =========================================================================
+       HERO SECTION (High-Contrast Tier-1 Industrial Kinematics)
+       ========================================================================= -->
+<section class="relative w-full bg-[#0A0D12] text-white overflow-hidden border-b border-[#232B3A] pt-12 pb-16 lg:pb-24">
+<!-- Technical CAD Grid & Ambient Lighting -->
+<div class="absolute inset-0 pointer-events-none opacity-25 bg-[linear-gradient(to_right,#1E2633_1px,transparent_1px),linear-gradient(to_bottom,#1E2633_1px,transparent_1px)] bg-[size:3.5rem_3.5rem]"></div>
+<div class="absolute -top-32 right-1/4 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[140px] pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-950/15 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin relative z-10">
+<!-- Telemetry Data Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-[#1E2633] font-label-mono text-label-mono text-[#94A3B8] uppercase tracking-wider">
+<div class="flex items-center gap-3">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#DC2626] animate-pulse"></span>
+<span class="text-white font-bold">KINEMATIC TELEMETRY:</span>
+<span>STATIONARY &amp; DYNAMIC WHEEL HUB SYSTEM</span>
+</div>
+<div class="flex items-center gap-6 text-[11px]">
+<span class="hidden sm:inline border border-[#232B3A] px-2.5 py-0.5 bg-[#12161F]/80">TOLERANCE: ISO P5 / ABEC-5</span>
+<span class="border border-secondary/30 px-2.5 py-0.5 bg-secondary/10 text-white font-bold">BATCH ID: RLX-2025-V7</span>
+</div>
+</div>
+<!-- Main Split Hero Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Left Column: Precision Headline & Executive Copy -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="inline-flex items-center gap-2 self-start bg-[#12161F] border-l-2 border-secondary px-3 py-1.5 font-label-mono text-[11px] text-[#CBD5E1] tracking-wider border-y border-r border-[#232B3A]">
+<span class="w-1.5 h-1.5 bg-secondary inline-block"></span>
+<span>TIER-1 PRECISION BEARING SYSTEMS · AUTOMOTIVE · INDUSTRIAL · AGRI · ELECTRICAL</span>
+</div>
+<h1 class="font-display-hero text-display-hero-mobile md:text-display-hero uppercase tracking-tight font-extrabold text-white leading-none">
+ONE BRAND. EVERY ROTATION.<br/>
+<span class="text-secondary relative inline-block">COMPLETE BEARING SOLUTIONS.<span class="absolute bottom-0 left-0 w-full h-1 bg-secondary"></span></span>
+</h1>
+<p class="font-body-lg text-body-lg text-[#94A3B8] max-w-xl font-light leading-relaxed">
+Precision-engineered bearing architectures for automotive powertrains, high-uptime industrial machinery, agricultural field equipment, and heavy infrastructure. Conforming to international ABEC-5 / DIN standards with certified zero-defect runouts.
+</p>
+<!-- Executive Requisition CTAs -->
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center justify-center gap-3 bg-secondary hover:bg-secondary-container text-white px-8 py-4 font-label-caps text-label-caps uppercase tracking-widest transition-all shadow-[0_4px_20px_rgba(220,38,38,0.4)] border border-secondary" href="#product-portfolio">
+<span>Explore Products</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-3 bg-[#12161F] hover:bg-[#1E2633] text-white border border-[#232B3A] hover:border-[#64748B] px-8 py-4 font-label-caps text-label-caps uppercase tracking-widest transition-all" href="#become-a-distributor">
+<span>Become a Distributor</span>
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+</a>
+</div>
+<!-- Technical Micro-Specification Indicators -->
+<div class="grid grid-cols-3 gap-4 pt-6 max-w-lg border-t border-[#1E2633] font-label-mono text-label-mono">
+<div class="border-l border-[#232B3A] pl-3">
+<div class="text-white font-bold text-headline-sm font-headline-sm">GCr15</div>
+<div class="text-[11px] text-[#64748B]">CHROME ALLOY (62 HRC)</div>
+</div>
+<div class="border-l border-[#232B3A] pl-3">
+<div class="text-white font-bold text-headline-sm font-headline-sm">280°C</div>
+<div class="text-[11px] text-[#64748B]">THERMAL THRESHOLD</div>
+</div>
+<div class="border-l border-secondary pl-3">
+<div class="text-white font-bold text-headline-sm font-headline-sm">ABS GEN-3</div>
+<div class="text-[11px] text-secondary">ACTIVE ENCODER FIT</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Hero Assembly CAD Blueprint Visual -->
+<div class="lg:col-span-5 relative mt-8 lg:mt-0 flex justify-center">
+<div class="relative w-full max-w-[500px] aspect-square bg-[#0E131B] border border-[#232B3A] p-6 flex items-center justify-center shadow-2xl group">
+<!-- Razor Reticle CAD Grid Lines -->
+<div class="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#64748B_1px,transparent_1px)] [background-size:20px_20px]"></div>
+<div class="absolute top-3 left-3 text-[10px] font-label-mono text-[#64748B] uppercase tracking-wider flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>FIG. 01 — DUAL RACE WHEEL HUB
+</div>
+<div class="absolute bottom-3 right-3 text-[10px] font-label-mono text-secondary uppercase tracking-widest border border-secondary/40 px-2 py-0.5 bg-secondary/10">
+TOLERANCE VERIFIED: PASS
+</div>
+<!-- Crosshair Overlay -->
+<div class="absolute top-1/2 left-0 right-0 h-px bg-[#232B3A] pointer-events-none"></div>
+<div class="absolute left-1/2 top-0 bottom-0 w-px bg-[#232B3A] pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border border-secondary/20 rounded-full pointer-events-none"></div>
+<!-- Central Bearing Image Container https://lh3.googleusercontent.com/aida/ALJJyrCuGpOio7F6CA9BRwvkGcXCCymj4ja8QIwEZff4bk6hgwxYp18rxdEB68DCa13dL6a74L5EUi0unfAwkEneCHR8pFTNbwsch9MW8-R-K7o8tIbSMyLY29aYHP7E0euQzjRjTarz3jQK3gJ0Q3nw0qcy8Vyzw0JUOUHQU08caiOgtZ9f5nzs8RkGQek_UXZLx5CNCKgnLOtX2zXHjb61S5SSEujE9PiqsZ1jtKjeoznG -->
+<img class="w-full h-full object-contain filter drop-shadow-[0_25px_45px_rgba(0,0,0,0.9)] z-10 transition-transform duration-700 group-hover:scale-105" data-alt="ROLLNEX heavy-duty automotive wheel hub bearing assembly with integrated mounting studs, precision mirror-polished ball bearings, dual race rings, and metallic precision finish under studio rim lighting with crimson red reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiZRGI4XlGpjYNDenYbJl_YaQBpRiCpIAkhQPofiFnccrQaZr2LEEHU6FA70u2fDl2wyZNScjKbspdWiyZ2cVZEerD6QKpjgPHG0BaQjDrH8D9jjPRvvfra1CCgyV9RPeKp9dVcD4gjAcVOXCmyb5f9dGticcxN3yfQpDsemq1klmGFY11Uo05MxkRAMaDcDvZ94G8S11HA1rRLa61sfPNDBJ71Ap3l8YYFzRuvD8"/>
+<!-- Floating Telemetry HUD Micro-Badges -->
+<div class="absolute bottom-6 left-6 z-20 bg-[#0A0D12]/95 border border-[#232B3A] px-3.5 py-2 text-left backdrop-blur-md shadow-lg">
+<div class="font-label-mono text-[9px] text-secondary tracking-widest uppercase">DYNAMIC LOAD RATING</div>
+<div class="font-headline-sm text-headline-sm text-white font-bold">48.5 kN Cr</div>
+</div>
+<div class="absolute top-6 right-6 z-20 bg-[#0A0D12]/95 border border-secondary/40 px-3.5 py-2 text-right backdrop-blur-md shadow-lg">
+<div class="font-label-mono text-[9px] text-[#94A3B8] tracking-widest uppercase">DYNAMIC RUNOUT</div>
+<div class="font-label-mono text-[13px] text-white font-bold">&lt; 0.003 mm</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Metric Ribbon -->
+<div class="mt-16 pt-8 border-t border-[#1E2633] grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
+<div class="flex flex-col border-l border-[#232B3A] pl-4">
+<span class="font-display-hero-mobile md:text-headline-lg font-bold text-white tracking-tight">15M+</span>
+<span class="font-label-mono text-label-mono text-secondary uppercase font-bold">Bearings Distributed</span>
+<span class="font-body-sm text-body-sm text-[#94A3B8] mt-1">Supplied across 28 states &amp; UTs</span>
+</div>
+<div class="flex flex-col border-l border-[#232B3A] pl-4">
+<span class="font-display-hero-mobile md:text-headline-lg font-bold text-white tracking-tight">IATF / ISO</span>
+<span class="font-label-mono text-label-mono text-secondary uppercase font-bold">Certified Quality</span>
+<span class="font-body-sm text-body-sm text-[#94A3B8] mt-1">ISO 9001:2015 &amp; IATF 16949 audit pass</span>
+</div>
+<div class="flex flex-col border-l border-[#232B3A] pl-4">
+<span class="font-display-hero-mobile md:text-headline-lg font-bold text-white tracking-tight">1,200+</span>
+<span class="font-label-mono text-label-mono text-secondary uppercase font-bold">Active B2B Partners</span>
+<span class="font-body-sm text-body-sm text-[#94A3B8] mt-1">Authorized stockists, dealers &amp; jobbers</span>
+</div>
+<div class="flex flex-col border-l border-[#232B3A] pl-4">
+<span class="font-display-hero-mobile md:text-headline-lg font-bold text-white tracking-tight">&lt; 0.02%</span>
+<span class="font-label-mono text-label-mono text-secondary uppercase font-bold">Defect Tolerance</span>
+<span class="font-body-sm text-body-sm text-[#94A3B8] mt-1">100% individual Anderon noise-tested</span>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================================================
+       ABOUT ROLLNEX: Precision in Every Rotation (Industrial Blueprint Section)
+       ========================================================================= -->
+<section class="w-full bg-[#FFFFFF] text-on-surface py-20 border-b border-hairline-border" id="quality-specs">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-hairline-border">
+<div>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-secondary uppercase tracking-widest font-bold">
+<span class="w-2 h-2 bg-secondary inline-block"></span>
+<span>METALLURGICAL EXCELLENCE &amp; SOURCING</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-display-hero-mobile uppercase text-[#0A0D12] tracking-tight font-extrabold mt-1">
+Precision in Every Rotation.
+</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+Bridging international metallurgical standards with localized pan-Indian aftermarket distribution, bulk OEM supply, and engineered dependability.
+</p>
+</div>
+<!-- Split Engineering Narrative & Interactive Exploded Diagram -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch">
+<!-- Left: Engineering Capabilities Narrative -->
+<div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+<div class="space-y-4">
+<h3 class="font-headline-md text-headline-md uppercase text-[#0A0D12] font-bold">
+Full-Spectrum Kinematic Manufacturing &amp; Sourcing Integrity
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+ROLLNEX specializes in bearing sourcing, precision private labelling, rigorous acoustic run-out testing, laser etching verification, and custom anti-friction grease formulations tailored for demanding Indian highway conditions and stop-and-go urban traffic.
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+From our automated warehousing nodes in Rajkot, Pune and Gurugram, we supply automotive component distributors, tiered garages, and industrial fleet operators with traceable, zero-defect friction-reducing solutions.
+</p>
+</div>
+<!-- 4 Precision Feature Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+<div class="p-5 bg-surface-clean border border-hairline-border border-l-4 border-l-[#0A0D12]">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">qr_code_scanner</span>
+<span class="font-label-mono text-[10px] text-outline uppercase font-bold">TECH 01</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm uppercase text-[#0A0D12]">Laser Traceability</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Every unit is etched with batch identifiers, DIN numbers, and anti-counterfeit micro-codes.</p>
+</div>
+<div class="p-5 bg-surface-clean border border-hairline-border border-l-4 border-l-secondary">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">water_drop</span>
+<span class="font-label-mono text-[10px] text-outline uppercase font-bold">TECH 02</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm uppercase text-[#0A0D12]">Synthetic Greasing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Loaded with polyurea or lithium complex greases to prevent washout during monsoon conditions.</p>
+</div>
+<div class="p-5 bg-surface-clean border border-hairline-border border-l-4 border-l-[#0A0D12]">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">speed</span>
+<span class="font-label-mono text-[10px] text-outline uppercase font-bold">TECH 03</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm uppercase text-[#0A0D12]">Anderon Metering</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">100% vibration wave analysis ensuring silent, non-resonant high-RPM shaft rotation.</p>
+</div>
+<div class="p-5 bg-surface-clean border border-hairline-border border-l-4 border-l-secondary">
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">local_shipping</span>
+<span class="font-label-mono text-[10px] text-outline uppercase font-bold">TECH 04</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm uppercase text-[#0A0D12]">Express Pan-India</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Guaranteed 48-hour regional depot replenishment for tier-1 distributors across all hubs.</p>
+</div>
+</div>
+</div>
+<!-- Right: Exploded Bearing Architecture (High Precision Dark Blueprint) -->
+<div class="lg:col-span-6 bg-[#0A0D12] text-white p-6 md:p-8 flex flex-col justify-between border-t-2 border-secondary relative overflow-hidden">
+<div class="flex items-center justify-between border-b border-[#232B3A] pb-4 mb-4">
+<div>
+<span class="font-label-mono text-[11px] text-secondary uppercase tracking-widest font-bold">ANATOMICAL SPECIFICATION</span>
+<h4 class="font-headline-sm text-headline-sm uppercase text-white">Internal Bearing Architecture</h4>
+</div>
+<span class="font-label-mono text-label-mono bg-[#12161F] border border-[#232B3A] text-white px-2.5 py-1">ISO 15 / DIN 625</span>
+</div>
+<!-- Anatomical Visual Container -->
+<div class="relative w-full h-64 md:h-72 my-3 bg-[#07090C] flex items-center justify-center border border-[#1E2633] overflow-hidden">
+<img class="w-full h-full object-cover opacity-85" data-alt="Exploded architectural 3D cross-section diagram of an industrial ball bearing showing outer race ring, polished chrome steel spherical balls in copper retainer cage, inner race, and rubber lip seals against dark matte carbon background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTo4sdEGTjj0JWzZ3zTjZkjpg5rntIShY8BqwCcujWFe44x7bC_YftuviGmA1IcYZQg5UaCPgqhcJKEb983hOwWkPnefvfv3_3S2p73WNgJb3XA_9lmXxhVQEPiwAKwqAibbcA2CKMU4xezMzO5ywjVd_SXbAdSLRj8VB6vBwIN8RRSs79u0Ky3Kn6ch907I9EA1s8ApTRmk4i6JQgQl-dGMFTi-xvtOwTkTBe0RU"/>
+<!-- Blueprint Hotspots -->
+<div class="absolute top-1/4 left-1/4 flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary ring-4 ring-secondary/40 animate-ping"></span>
+<span class="bg-[#0A0D12]/90 text-white text-[10px] font-label-mono px-2 py-0.5 border border-secondary/60">GCr15 CHROME</span>
+</div>
+<div class="absolute bottom-1/3 right-1/4 flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary ring-4 ring-secondary/40"></span>
+<span class="bg-[#0A0D12]/90 text-white text-[10px] font-label-mono px-2 py-0.5 border border-secondary/60">2RS CONTACT SEAL</span>
+</div>
+</div>
+<!-- Specification Breakdown -->
+<div class="space-y-2.5 font-body-sm text-body-sm pt-4 border-t border-[#1E2633]">
+<div class="flex items-start justify-between p-2 hover:bg-[#12161F] transition-colors border-b border-[#1E2633]/60">
+<span class="font-label-mono text-label-mono text-secondary">01. OUTER &amp; INNER RACEWAY</span>
+<span class="text-right text-[#E2E8F0] font-medium">Heat-treated GCr15 Chrome Steel (60-64 HRC)</span>
+</div>
+<div class="flex items-start justify-between p-2 hover:bg-[#12161F] transition-colors border-b border-[#1E2633]/60">
+<span class="font-label-mono text-label-mono text-secondary">02. ROLLING ELEMENTS</span>
+<span class="text-right text-[#E2E8F0] font-medium">Grade 10 high-sphericity micro-polished balls</span>
+</div>
+<div class="flex items-start justify-between p-2 hover:bg-[#12161F] transition-colors border-b border-[#1E2633]/60">
+<span class="font-label-mono text-label-mono text-secondary">03. CAGE / RETAINER</span>
+<span class="text-right text-[#E2E8F0] font-medium">Riveted stamped steel / Glass fiber reinforced PA66</span>
+</div>
+<div class="flex items-start justify-between p-2 hover:bg-[#12161F] transition-colors border-b border-[#1E2633]/60">
+<span class="font-label-mono text-label-mono text-secondary">04. SEALING SYSTEM</span>
+<span class="text-right text-[#E2E8F0] font-medium">Dual-Lip NBR Rubber Contact Seals (Dust &amp; Splash Proof)</span>
+</div>
+<div class="flex items-start justify-between p-2 hover:bg-[#12161F] transition-colors">
+<span class="font-label-mono text-label-mono text-secondary">05. SYNTHETIC LUBRICANT</span>
+<span class="text-right text-[#E2E8F0] font-medium">NLGI Grade 2 Kyodo Yushi synthetic grease pack</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================================================
+       PRODUCT PORTFOLIO (Catalogue with Technical Search & 6 Detailed Categories)
+       ========================================================================= -->
+<section class="w-full bg-[#F1F5F9] py-20 border-b border-hairline-border" id="product-portfolio">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+<div>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-secondary uppercase tracking-widest font-bold">
+<span class="w-2 h-2 bg-secondary inline-block"></span>
+<span>MULTI-INDUSTRY PRECISION CATALOGUE</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-display-hero-mobile uppercase text-[#0A0D12] tracking-tight font-extrabold mt-1">
+Complete Bearing Solutions
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-2">
+Engineered for extreme performance across automotive drivetrains, industrial processing plants, high-yield agricultural machinery, electric motors, and heavy infrastructure.
+</p>
+</div>
+<a class="inline-flex items-center gap-3 bg-secondary hover:bg-secondary-container text-white px-6 py-3.5 font-label-caps text-label-caps uppercase tracking-wider transition-all shadow-[0_4px_16px_rgba(220,38,38,0.35)] self-start lg:self-auto shrink-0 border border-secondary" href="#contact-inquiry">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download 2025 Master Catalogue (PDF)</span>
+</a>
+</div>
+<!-- Technical Part Search Bar -->
+<div class="bg-white p-6 border-t-2 border-secondary border-x border-b border-hairline-border shadow-sm mb-12">
+<div class="flex flex-col md:flex-row items-center gap-4">
+<div class="relative flex-grow w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[22px]">search</span>
+<input class="w-full pl-12 pr-4 py-3.5 bg-surface-clean border border-hairline-border focus:border-[#0A0D12] focus:border-b-2 focus:border-b-secondary outline-none font-body-sm text-body-sm text-on-surface transition-all placeholder:text-[#94A3B8]" placeholder="Quick Search by Bearing No. (e.g. 6205-2RS, 30208, UC205, DAC3568) or Application..." type="text"/>
+</div>
+<div class="flex items-center gap-2 w-full md:w-auto shrink-0">
+<button class="w-full md:w-auto px-8 py-3.5 bg-[#0A0D12] text-white hover:bg-secondary transition-colors font-label-caps text-label-caps uppercase tracking-wider flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">manage_search</span>
+<span>Search Bearings</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2 pt-4 mt-2 border-t border-hairline-border text-[11px] font-label-mono text-on-surface-variant">
+<span class="text-secondary font-bold uppercase">QUICK LOOKUP:</span>
+<span class="px-2 py-1 bg-surface-clean border border-hairline-border text-primary font-medium hover:border-secondary cursor-pointer">6201-2RS (Two-Wheeler)</span>
+<span class="px-2 py-1 bg-surface-clean border border-hairline-border text-primary font-medium hover:border-secondary cursor-pointer">30208 (Taper Roller)</span>
+<span class="px-2 py-1 bg-surface-clean border border-hairline-border text-primary font-medium hover:border-secondary cursor-pointer">UC205 Pillow Block</span>
+<span class="px-2 py-1 bg-surface-clean border border-hairline-border text-primary font-medium hover:border-secondary cursor-pointer">DAC3568 (Hub)</span>
+<span class="px-2 py-1 bg-surface-clean border border-hairline-border text-primary font-medium hover:border-secondary cursor-pointer">6308-C3 (Electric Motor)</span>
+</div>
+</div>
+<!-- 6 Category Product Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Category 01: Automotive -->
+<div class="bg-white border-t-2 border-secondary border-x border-b border-hairline-border p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all group">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-hairline-border font-label-mono text-label-mono text-outline">
+<span>CATEGORY 01</span>
+<span class="text-secondary font-bold">AUTOMOTIVE</span>
+</div>
+<div class="w-full h-48 my-4 overflow-hidden bg-surface-clean flex items-center justify-center relative border border-hairline-border">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Automotive bearings range including two wheeler, four wheeler and commercial vehicle wheel assemblies" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSUBGcaoIJYvxPZz2XYui35KB_GdbBC7patnSBHOYvBxZe2ADyWZ5QJ0kvtZcEn-G-czxLjtAM8TYiPkyKkR4NRwtfaJgE64zvZ3PjS-M9Bsu9Fqjd7aSHrw32tePgI-amuCuJWkAOpfRoU4vFl8Zo08x7PPSPxRqbkMyHANf5xaEmUkGs-LnNTUoQ_bJ18vduuWE4poRNVODSN-4Oa7CZEVyr9qWaD7_qaCkUL5g"/>
+<div class="absolute bottom-2 left-2 bg-[#0A0D12]/90 text-white text-[10px] font-label-mono px-2 py-0.5 border-l border-secondary">OEM FITMENT</div>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-[#0A0D12] group-hover:text-secondary transition-colors font-bold">Automotive Bearings</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Two-Wheeler, Four-Wheeler, Gen 1/2/3 Wheel Hub units, and Commercial Vehicle heavy axle bearings engineered for dynamic road conditions.</p>
+<div class="mt-4 p-3 bg-surface-clean border border-hairline-border text-[12px] font-label-mono space-y-1 text-on-surface">
+<div class="flex justify-between"><span class="text-outline">Segments:</span> <span class="font-bold">2W, 4W, HCV, LCV</span></div>
+<div class="flex justify-between"><span class="text-outline">Key Series:</span> <span>6000, 6200, DAC, Hub Gen 1-3</span></div>
+</div>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary hover:text-black transition-colors font-bold" href="#contact-inquiry">
+<span>View Specs &amp; Models</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<span class="font-label-mono text-[11px] text-outline">P0 / P6 CLASS</span>
+</div>
+</div>
+<!-- Category 02: Industrial -->
+<div class="bg-white border-t-2 border-[#0A0D12] border-x border-b border-hairline-border p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all group">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-hairline-border font-label-mono text-label-mono text-outline">
+<span>CATEGORY 02</span>
+<span class="text-[#0A0D12] font-bold">INDUSTRIAL</span>
+</div>
+<div class="w-full h-48 my-4 overflow-hidden bg-surface-clean flex items-center justify-center relative border border-hairline-border">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Industrial bearings including deep groove ball, angular contact and self aligning bearings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTo4sdEGTjj0JWzZ3zTjZkjpg5rntIShY8BqwCcujWFe44x7bC_YftuviGmA1IcYZQg5UaCPgqhcJKEb983hOwWkPnefvfv3_3S2p73WNgJb3XA_9lmXxhVQEPiwAKwqAibbcA2CKMU4xezMzO5ywjVd_SXbAdSLRj8VB6vBwIN8RRSs79u0Ky3Kn6ch907I9EA1s8ApTRmk4i6JQgQl-dGMFTi-xvtOwTkTBe0RU"/>
+<div class="absolute bottom-2 left-2 bg-[#0A0D12]/90 text-white text-[10px] font-label-mono px-2 py-0.5 border-l border-secondary">HIGH RPM &amp; RADIAL</div>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-[#0A0D12] group-hover:text-secondary transition-colors font-bold">Industrial Bearings</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Deep Groove Ball, Angular Contact, Self-Aligning Ball, and Industrial Machinery bearings designed for continuous heavy production lines.</p>
+<div class="mt-4 p-3 bg-surface-clean border border-hairline-border text-[12px] font-label-mono space-y-1 text-on-surface">
+<div class="flex justify-between"><span class="text-outline">Types:</span> <span class="font-bold">DGBB, Angular Contact, Self-Align</span></div>
+<div class="flex justify-between"><span class="text-outline">Applications:</span> <span>Compressors, Gearboxes, Turbines</span></div>
+</div>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary hover:text-black transition-colors font-bold" href="#contact-inquiry">
+<span>View Specs &amp; Models</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<span class="font-label-mono text-[11px] text-outline">ISO 15 COMPLIANT</span>
+</div>
+</div>
+<!-- Category 03: Roller Bearings -->
+<div class="bg-white border-t-2 border-secondary border-x border-b border-hairline-border p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all group">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-hairline-border font-label-mono text-label-mono text-outline">
+<span>CATEGORY 03</span>
+<span class="text-secondary font-bold">HEAVY ROLLER</span>
+</div>
+<div class="w-full h-48 my-4 overflow-hidden bg-surface-clean flex items-center justify-center relative border border-hairline-border">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Heavy roller bearings range including tapered, cylindrical, spherical and needle rollers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFtc1fGTgT7_b5qadlWRinaBF3xjTnOVkrk_40CuDTyJTcFaefn3OcNZL8G4Ej57O2DHBpB_mu3s6ICasQdGLtF94Sp5UefMMzfn29l3044YjAWtys_ex2jgFyjMIfLff_dw4wdnmOFilfEU20nLhTnriya1O8oTHv_ohz_NWKSEyfNEkRjaXe45L9349vcOkt25JudfVAjifvwi2KS7Wq4o_4d8qiqVwEP0Hl6l0"/>
+<div class="absolute bottom-2 left-2 bg-secondary text-white text-[10px] font-label-mono px-2 py-0.5">EXTREME SHOCK LOAD</div>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-[#0A0D12] group-hover:text-secondary transition-colors font-bold">Roller Bearings</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Tapered Roller, Cylindrical Roller, Spherical Roller, and Needle Roller bearings handling intense combined axial and radial shock loads.</p>
+<div class="mt-4 p-3 bg-surface-clean border border-hairline-border text-[12px] font-label-mono space-y-1 text-on-surface">
+<div class="flex justify-between"><span class="text-outline">Series:</span> <span class="font-bold">30200, 32200, 22200, N/NU Series</span></div>
+<div class="flex justify-between"><span class="text-outline">Hardness:</span> <span>60-64 HRC Case-Hardened Steel</span></div>
+</div>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary hover:text-black transition-colors font-bold" href="#contact-inquiry">
+<span>View Specs &amp; Models</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<span class="font-label-mono text-[11px] text-outline">HEAVY INDUSTRY</span>
+</div>
+</div>
+<!-- Category 04: Agricultural -->
+<div class="bg-white border-t-2 border-[#0A0D12] border-x border-b border-hairline-border p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all group">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-hairline-border font-label-mono text-label-mono text-outline">
+<span>CATEGORY 04</span>
+<span class="text-[#0A0D12] font-bold">AGRICULTURAL</span>
+</div>
+<div class="w-full h-48 my-4 overflow-hidden bg-surface-clean flex items-center justify-center relative border border-hairline-border">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Agricultural tractor and harvester bearings with heavy mud seals" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI87k8d_6eGBw-2d6AGk7j_DP2yoAExNp34JcQU1PjOjbq2_LAvfTl80cJaCVFyM6GlQRza27k7RWwtEoyRBMAMX5FypZTFM1YsEJpSUeACK-X9w0VOucMOOD_zmJgXUcp0ct3eXbR-A_rGCUeZue0W5U8oNv8TUsWF8xIXWhJ3xdVYEKcu20iHuoIBLIqa5vcb5DUE2x8uoDZDUI16OIM6C31rC-zckBoF_7qS30"/>
+<div class="absolute bottom-2 left-2 bg-[#0A0D12]/90 text-white text-[10px] font-label-mono px-2 py-0.5 border-l border-secondary">MUD &amp; DUST RESISTANT</div>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-[#0A0D12] group-hover:text-secondary transition-colors font-bold">Agricultural Bearings</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Tractor front/rear axle, combine harvester, disc harrow (round &amp; square bore), and agricultural machinery units built for mud, dust, and slurry.</p>
+<div class="mt-4 p-3 bg-surface-clean border border-hairline-border text-[12px] font-label-mono space-y-1 text-on-surface">
+<div class="flex justify-between"><span class="text-outline">Sealing:</span> <span class="font-bold">Multi-Lip Contact Labyrinth</span></div>
+<div class="flex justify-between"><span class="text-outline">Compatibility:</span> <span>Mahindra, Sonalika, John Deere</span></div>
+</div>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary hover:text-black transition-colors font-bold" href="#contact-inquiry">
+<span>View Specs &amp; Models</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<span class="font-label-mono text-[11px] text-outline">AGRI HARDENED</span>
+</div>
+</div>
+<!-- Category 05: Housings -->
+<div class="bg-white border-t-2 border-secondary border-x border-b border-hairline-border p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all group">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-hairline-border font-label-mono text-label-mono text-outline">
+<span>CATEGORY 05</span>
+<span class="text-secondary font-bold">HOUSINGS</span>
+</div>
+<div class="w-full h-48 my-4 overflow-hidden bg-surface-clean flex items-center justify-center relative border border-hairline-border">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Cast iron pillow block mounted bearing units and flange units for conveyors and industrial machinery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFtc1fGTgT7_b5qadlWRinaBF3xjTnOVkrk_40CuDTyJTcFaefn3OcNZL8G4Ej57O2DHBpB_mu3s6ICasQdGLtF94Sp5UefMMzfn29l3044YjAWtys_ex2jgFyjMIfLff_dw4wdnmOFilfEU20nLhTnriya1O8oTHv_ohz_NWKSEyfNEkRjaXe45L9349vcOkt25JudfVAjifvwi2KS7Wq4o_4d8qiqVwEP0Hl6l0"/>
+<div class="absolute bottom-2 left-2 bg-secondary text-white text-[10px] font-label-mono px-2 py-0.5">CAST IRON HOUSING</div>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-[#0A0D12] group-hover:text-secondary transition-colors font-bold">Mounted Bearing Units</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Pillow Block Units (UCP 200/300), Flange Units (UCF, UCFL), and split Plummer block housings for conveyors, mixers, and plant processing lines.</p>
+<div class="mt-4 p-3 bg-surface-clean border border-hairline-border text-[12px] font-label-mono space-y-1 text-on-surface">
+<div class="flex justify-between"><span class="text-outline">Series:</span> <span class="font-bold">UCP, UCF, UCFL, SN Plummer</span></div>
+<div class="flex justify-between"><span class="text-outline">Deflection:</span> <span>Self-Aligning ±2° Static &amp; Dynamic</span></div>
+</div>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary hover:text-black transition-colors font-bold" href="#contact-inquiry">
+<span>View Specs &amp; Models</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<span class="font-label-mono text-[11px] text-outline">HEAVY CONVEYOR</span>
+</div>
+</div>
+<!-- Category 06: Electrical & Specialised -->
+<div class="bg-white border-t-2 border-[#0A0D12] border-x border-b border-hairline-border p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all group">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-hairline-border font-label-mono text-label-mono text-outline">
+<span>CATEGORY 06 &amp; 07</span>
+<span class="text-[#0A0D12] font-bold">SPECIALISED &amp; MOTORS</span>
+</div>
+<div class="w-full h-48 my-4 overflow-hidden bg-surface-clean flex items-center justify-center relative border border-hairline-border">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Specialised precision bearings and electric motor low noise bearings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAlSjGWZefAPE4konquDLMez0Zs-I3x1dJuuChlSSibbVOA4fhI89JIBf0bje8IgnDI7SSe-sWL1yNnxdptxkTtInxc5_kKpDhsGcSgoJsi4qI6FhxKZyiGtXwDmbqhUjRBif4ZBbfoOKKZNdkm_SgUBS83cvrUBIeKLbdVsF8QysHtBwa0-kPXaERqA0UUm1xcz_9I4ByiGZOFY8wGuMl62c87z-ji1Mg6HI0r2A"/>
+<div class="absolute bottom-2 left-2 bg-[#0A0D12]/90 text-white text-[10px] font-label-mono px-2 py-0.5 border-l border-secondary">LOW VIBRATION C3</div>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-[#0A0D12] group-hover:text-secondary transition-colors font-bold">Electrical &amp; Specialised</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">Electric Motor (C3 clearance, low NVH), Submersible Pumps, Fan &amp; Blowers, alongside Thrust, Miniature, and custom high-precision engineering series.</p>
+<div class="mt-4 p-3 bg-surface-clean border border-hairline-border text-[12px] font-label-mono space-y-1 text-on-surface">
+<div class="flex justify-between"><span class="text-outline">Clearance:</span> <span class="font-bold">C3 / EMQ (Electric Motor Quality)</span></div>
+<div class="flex justify-between"><span class="text-outline">Acoustics:</span> <span>100% Anderon Noise Wave Tested</span></div>
+</div>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border flex items-center justify-between">
+<a class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase text-secondary hover:text-black transition-colors font-bold" href="#contact-inquiry">
+<span>View Specs &amp; Models</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<span class="font-label-mono text-[11px] text-outline">SILENT RUNOUT</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================================================
+       WHY CHOOSE ROLLNEX? (Precision Engineering Features)
+       ========================================================================= -->
+<section class="w-full bg-[#FFFFFF] py-20 border-b border-hairline-border">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="text-left mb-16 pb-6 border-b border-hairline-border">
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-secondary uppercase tracking-widest font-bold">
+<span class="w-2 h-2 bg-secondary inline-block"></span>
+<span>ZERO-DEFECT PHILOSOPHY</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-display-hero-mobile uppercase text-[#0A0D12] tracking-tight font-extrabold mt-1">
+Why Automotive Leaders Choose ROLLNEX
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mt-2">
+Every bearing shipped from our facilities conforms to stringent metallurgical, acoustic, and dynamic tolerances designed to conquer harsh Indian road realities.
+</p>
+</div>
+<!-- 4 Blocks Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="p-6 bg-surface-clean border-t-2 border-secondary border-x border-b border-hairline-border flex flex-col justify-between hover:border-secondary transition-all">
+<div>
+<div class="w-12 h-12 bg-[#0A0D12] text-white flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-[26px]">verified</span>
+</div>
+<span class="font-label-mono text-[11px] text-outline uppercase font-bold">METRICS: 100% AUDIT</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-[#0A0D12] mt-2 font-bold">
+Quality-Focused Metallurgy
+</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-3 leading-relaxed">
+Ultra-refined high-carbon GCr15 chromium steel. Each unit undergoes multi-stage acoustic testing on Japanese Anderon meters and strict dimensional run-out verification.
+</p>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border font-label-mono text-[11px] text-secondary font-bold">
+0.00% RECYCLED SCRAP STEEL
+</div>
+</div>
+<div class="p-6 bg-surface-clean border-t-2 border-[#0A0D12] border-x border-b border-hairline-border flex flex-col justify-between hover:border-[#0A0D12] transition-all">
+<div>
+<div class="w-12 h-12 bg-[#0A0D12] text-white flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-[26px]">terrain</span>
+</div>
+<span class="font-label-mono text-[11px] text-outline uppercase font-bold">TEST BED: TROPICAL &amp; MONSOON</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-[#0A0D12] mt-2 font-bold">
+Extreme Climate Endurance
+</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-3 leading-relaxed">
+Engineered specifically for Indian monsoon water-wading, high ambient heat (up to 50°C), and pulverized dust road conditions via multi-lip labyrinth contact seals.
+</p>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border font-label-mono text-[11px] text-[#0A0D12] font-bold">
+IP67 WATER &amp; DUST RESISTANT
+</div>
+</div>
+<div class="p-6 bg-surface-clean border-t-2 border-secondary border-x border-b border-hairline-border flex flex-col justify-between hover:border-secondary transition-all">
+<div>
+<div class="w-12 h-12 bg-[#0A0D12] text-white flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-[26px]">currency_rupee</span>
+</div>
+<span class="font-label-mono text-[11px] text-outline uppercase font-bold">VALUE MATRIX: OEM MARGINS</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-[#0A0D12] mt-2 font-bold">
+Competitive B2B Wholesale Pricing
+</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-3 leading-relaxed">
+Direct factory sourcing models eliminate middleman brokerage, allowing automotive wholesalers and stocking distributors to achieve industry-leading gross profit margins.
+</p>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border font-label-mono text-[11px] text-secondary font-bold">
+VOLUME TIER DISCOUNTS UP TO 35%
+</div>
+</div>
+<div class="p-6 bg-surface-clean border-t-2 border-[#0A0D12] border-x border-b border-hairline-border flex flex-col justify-between hover:border-[#0A0D12] transition-all">
+<div>
+<div class="w-12 h-12 bg-[#0A0D12] text-white flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-[26px]">storefront</span>
+</div>
+<span class="font-label-mono text-[11px] text-outline uppercase font-bold">NETWORK ALLIANCE</span>
+<h3 class="font-headline-sm text-headline-sm uppercase text-[#0A0D12] mt-2 font-bold">
+Dealer &amp; Distributor Support
+</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-3 leading-relaxed">
+Guaranteed stock buffers, branded shop display merchandisers, anti-counterfeit QR holo-stickers, digital retail POS kits, and regional marketing collateral.
+</p>
+</div>
+<div class="pt-6 mt-6 border-t border-hairline-border font-label-mono text-[11px] text-[#0A0D12] font-bold">
+DEDICATED ACCOUNT EXECUTIVE
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================================================
+       APPLICATIONS SHOWCASE (5 High-Impact Industrial Sectors)
+       ========================================================================= -->
+<section class="w-full bg-[#0A0D12] text-white py-20 border-b border-[#232B3A]" id="applications-section">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-[#1E2633]">
+<div>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-secondary uppercase tracking-widest font-bold">
+<span class="w-2 h-2 bg-secondary inline-block"></span>
+<span>COMPLETE SECTOR COVERAGE</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-display-hero-mobile uppercase text-white tracking-tight font-extrabold mt-1">
+Engineered for Every Critical Sector
+</h2>
+</div>
+<p class="font-body-md text-body-md text-[#94A3B8] max-w-md">
+From city commuter 2-wheelers and heavy freight trucks to cement kilns, agricultural tractors, and high-RPM electric motors.
+</p>
+</div>
+<!-- 5 Column Segment Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<!-- Card 1 -->
+<div class="relative bg-[#12161F] border border-[#232B3A] overflow-hidden flex flex-col group hover:border-secondary transition-colors">
+<div class="w-full h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Automotive vehicles on highway and assembly lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsB_zHUnYTqPUw58KcYVoNVpHKP49ydAtuNOnAPKnsNyA6El2jKVavv4H0XIfxfSJgESelRvH8yNnFW7uiErZEwpq_Pojl5PY550Ru_tnhqOXLcUgVd2aOT23eYUqYKiFibZUyND9f8th6U5e5L_Mvfo5gx0OkMpYPd7iirdK3bvmW8YoaTadEEX41wU9MwSY4N7iuv7KLMIXeupgpg1HlJexlDgeT14O9JuCcxa8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#12161F] via-[#12161F]/40 to-transparent"></div>
+<span class="absolute top-3 left-3 bg-secondary text-white font-label-mono text-[10px] px-2 py-0.5 uppercase font-bold">AUTOMOTIVE</span>
+</div>
+<div class="p-5 flex flex-col justify-between flex-grow">
+<div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-white font-bold">Automotive Drivetrains</h3>
+<p class="font-body-sm text-body-sm text-[#94A3B8] mt-2">2W, passenger cars, and commercial trucks requiring high speed, low NVH, and ABS integration.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-[#1E2633] font-label-mono text-[11px] text-secondary font-bold">FLEET &amp; OEM PROVEN</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="relative bg-[#12161F] border border-[#232B3A] overflow-hidden flex flex-col group hover:border-[#64748B] transition-colors">
+<div class="w-full h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Heavy industrial steel plant and cement machinery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFtc1fGTgT7_b5qadlWRinaBF3xjTnOVkrk_40CuDTyJTcFaefn3OcNZL8G4Ej57O2DHBpB_mu3s6ICasQdGLtF94Sp5UefMMzfn29l3044YjAWtys_ex2jgFyjMIfLff_dw4wdnmOFilfEU20nLhTnriya1O8oTHv_ohz_NWKSEyfNEkRjaXe45L9349vcOkt25JudfVAjifvwi2KS7Wq4o_4d8qiqVwEP0Hl6l0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#12161F] via-[#12161F]/40 to-transparent"></div>
+<span class="absolute top-3 left-3 bg-[#0A0D12] text-white border border-[#232B3A] font-label-mono text-[10px] px-2 py-0.5 uppercase font-bold">STEEL &amp; CEMENT</span>
+</div>
+<div class="p-5 flex flex-col justify-between flex-grow">
+<div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-white font-bold">Industrial Plants</h3>
+<p class="font-body-sm text-body-sm text-[#94A3B8] mt-2">Rolling mills, cement kilns, and vibrating screens built for extreme temperatures and 24/7 runtimes.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-[#1E2633] font-label-mono text-[11px] text-secondary font-bold">HIGH THERMAL RATING</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="relative bg-[#12161F] border border-[#232B3A] overflow-hidden flex flex-col group hover:border-secondary transition-colors">
+<div class="w-full h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Agricultural tractors and harvesting equipment in fields" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI87k8d_6eGBw-2d6AGk7j_DP2yoAExNp34JcQU1PjOjbq2_LAvfTl80cJaCVFyM6GlQRza27k7RWwtEoyRBMAMX5FypZTFM1YsEJpSUeACK-X9w0VOucMOOD_zmJgXUcp0ct3eXbR-A_rGCUeZue0W5U8oNv8TUsWF8xIXWhJ3xdVYEKcu20iHuoIBLIqa5vcb5DUE2x8uoDZDUI16OIM6C31rC-zckBoF_7qS30"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#12161F] via-[#12161F]/40 to-transparent"></div>
+<span class="absolute top-3 left-3 bg-secondary text-white font-label-mono text-[10px] px-2 py-0.5 uppercase font-bold">AGRICULTURE</span>
+</div>
+<div class="p-5 flex flex-col justify-between flex-grow">
+<div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-white font-bold">Agriculture &amp; Tractors</h3>
+<p class="font-body-sm text-body-sm text-[#94A3B8] mt-2">Harrows, rotavators, and combine harvesters with specialized multi-lip mud labyrinth seals.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-[#1E2633] font-label-mono text-[11px] text-secondary font-bold">ALL-WEATHER SEALS</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="relative bg-[#12161F] border border-[#232B3A] overflow-hidden flex flex-col group hover:border-[#64748B] transition-colors">
+<div class="w-full h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Electric motor and industrial pump bearings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTo4sdEGTjj0JWzZ3zTjZkjpg5rntIShY8BqwCcujWFe44x7bC_YftuviGmA1IcYZQg5UaCPgqhcJKEb983hOwWkPnefvfv3_3S2p73WNgJb3XA_9lmXxhVQEPiwAKwqAibbcA2CKMU4xezMzO5ywjVd_SXbAdSLRj8VB6vBwIN8RRSs79u0Ky3Kn6ch907I9EA1s8ApTRmk4i6JQgQl-dGMFTi-xvtOwTkTBe0RU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#12161F] via-[#12161F]/40 to-transparent"></div>
+<span class="absolute top-3 left-3 bg-[#0A0D12] text-white border border-[#232B3A] font-label-mono text-[10px] px-2 py-0.5 uppercase font-bold">MOTORS &amp; PUMPS</span>
+</div>
+<div class="p-5 flex flex-col justify-between flex-grow">
+<div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-white font-bold">Electrical Motors &amp; Pumps</h3>
+<p class="font-body-sm text-body-sm text-[#94A3B8] mt-2">Electric Motor Quality (EMQ) C3 clearance bearings providing near-silent vibration-free operation.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-[#1E2633] font-label-mono text-[11px] text-secondary font-bold">SILENT EMQ GRADE</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="relative bg-[#12161F] border border-[#232B3A] overflow-hidden flex flex-col group hover:border-secondary transition-colors">
+<div class="w-full h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Heavy engineering machinery and earthmoving equipment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeSiL29C7oV6BRO1GddThGkXugYQITaO_MDiYtm5RxuPvsJq6vp407Hh30g-s-iOSSOIsZKrWfMpaGiLaGzicpBY3EZCgoBjyDcDb38UhunxnvxCJgR1KNUSL7LFSyL1cwxxtpo9extyULY2SYH6ZhZ1FIYPgad5UNLmkY8_2KuyyxngTBU5nAHA38EEoyHKK3KcD2qg39djDyJUzvUOU4EFc7jl4ONh6mpFA3hp0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#12161F] via-[#12161F]/40 to-transparent"></div>
+<span class="absolute top-3 left-3 bg-secondary text-white font-label-mono text-[10px] px-2 py-0.5 uppercase font-bold">HEAVY ENGINEERING</span>
+</div>
+<div class="p-5 flex flex-col justify-between flex-grow">
+<div>
+<h3 class="font-headline-sm text-headline-sm uppercase text-white font-bold">Engineering Machinery</h3>
+<p class="font-body-sm text-body-sm text-[#94A3B8] mt-2">Earthmovers, cranes, mining conveyors, and hydraulic drive systems under severe thrust cycles.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-[#1E2633] font-label-mono text-[11px] text-secondary font-bold">RATED 500,000+ KM / HRS</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================================================
+       BECOME A DISTRIBUTOR BANNER (High-Contrast Red & Graphite Section)
+       ========================================================================= -->
+<section class="w-full bg-secondary text-white py-16 relative overflow-hidden" id="become-a-distributor">
+<div class="absolute inset-0 pointer-events-none opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin relative z-10">
+<div class="bg-[#0A0D12] text-white p-8 md:p-12 lg:p-16 border-l-8 border-secondary shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-[#232B3A]">
+<div class="flex flex-col gap-4 max-w-2xl">
+<div class="inline-flex items-center gap-2 font-label-mono text-label-mono text-secondary uppercase tracking-widest font-bold">
+<span class="w-2 h-2 bg-secondary inline-block"></span>
+<span>EXPANDING PAN-INDIA NETWORK</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-display-hero-mobile uppercase text-white tracking-tight font-extrabold leading-tight">
+GROW YOUR BUSINESS WITH ROLLNEX
+</h2>
+<p class="font-body-md text-body-md text-[#94A3B8]">
+Join our fast-expanding distribution network. Access exclusive district-level territory rights, higher distributor margins, co-branded dealer shop signage, and priority direct dispatch from our regional hubs.
+</p>
+<div class="flex flex-wrap gap-4 pt-2 font-label-mono text-[12px] text-[#CBD5E1]">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span> Protected Territories</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span> 100% Genuine QR Protected</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span> Fast Credit Facilities for Tier-1</span>
+</div>
+</div>
+<div class="flex flex-col items-center sm:items-start shrink-0 w-full lg:w-auto">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-secondary hover:bg-secondary-container text-white px-10 py-5 font-label-caps text-label-caps uppercase tracking-widest transition-all shadow-[0_4px_25px_rgba(220,38,38,0.5)] hover:scale-105 border border-secondary" href="#contact-inquiry">
+<span>Partner With Us</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<span class="font-label-mono text-[11px] text-[#94A3B8] mt-3 text-center sm:text-left">Immediate review within 24 business hours</span>
+</div>
+</div>
+</div>
+</section>
+<!-- =========================================================================
+       B2B INQUIRY & CONTACT SECTION (Form + Comprehensive Factory Locations)
+       ========================================================================= -->
+<section class="w-full bg-[#F1F5F9] py-20 border-b border-hairline-border" id="contact-inquiry">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-6 border-b border-hairline-border">
+<div>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-secondary uppercase tracking-widest font-bold">
+<span class="w-2 h-2 bg-secondary inline-block"></span>
+<span>TRANSACTIONAL B2B DESK</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-display-hero-mobile uppercase text-[#0A0D12] tracking-tight font-extrabold mt-1">
+Direct Factory &amp; Distributor Inquiries
+</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+Request bulk price schedules, custom private labelling, dealership applications, or engineering sample units.
+</p>
+</div>
+<!-- Split Grid: Form (Left) & Headquarters / Logistics Hubs (Right) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Form -->
+<div class="lg:col-span-7 bg-white p-8 border-t-2 border-secondary border-x border-b border-hairline-border shadow-sm">
+<h3 class="font-headline-sm text-headline-sm uppercase text-[#0A0D12] mb-2 font-bold">
+Submit Wholesale / Dealership Inquiry
+</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+Complete the form below to receive our complete PDF catalogue, OEM interchange cross-reference list, and dealer discount schedule.
+</p>
+<form class="space-y-4" id="rollnexB2bForm" onsubmit="event.preventDefault(); document.getElementById('formFeedback').classList.remove('hidden');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Full Name -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Full Contact Name *</label>
+<input class="w-full px-4 py-3 bg-surface-clean border border-hairline-border focus:border-[#0A0D12] focus:border-b-2 focus:border-b-secondary outline-none font-body-sm text-body-sm text-on-surface transition-all" placeholder="e.g., Rajesh Sharma" required="" type="text"/>
+</div>
+<!-- Company Name -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Business / Firm Name *</label>
+<input class="w-full px-4 py-3 bg-surface-clean border border-hairline-border focus:border-[#0A0D12] focus:border-b-2 focus:border-b-secondary outline-none font-body-sm text-body-sm text-on-surface transition-all" placeholder="e.g., Apex Auto Spares &amp; Bearings" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Mobile Phone -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">WhatsApp / Phone Number *</label>
+<div class="flex">
+<span class="inline-flex items-center px-3 bg-[#E2E8F0] border border-r-0 border-hairline-border font-label-mono text-[13px] text-on-surface font-bold">+91</span>
+<input class="w-full px-4 py-3 bg-surface-clean border border-hairline-border focus:border-[#0A0D12] focus:border-b-2 focus:border-b-secondary outline-none font-body-sm text-body-sm text-on-surface transition-all" placeholder="98765 43210" required="" type="tel"/>
+</div>
+</div>
+<!-- Email -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Business Email Address *</label>
+<input class="w-full px-4 py-3 bg-surface-clean border border-hairline-border focus:border-[#0A0D12] focus:border-b-2 focus:border-b-secondary outline-none font-body-sm text-body-sm text-on-surface transition-all" placeholder="rajesh@apexautospares.in" required="" type="email"/>
+</div>
+</div>
+<!-- Inquiry Type Selector -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Inquiry Purpose *</label>
+<select class="w-full px-4 py-3 bg-surface-clean border border-hairline-border focus:border-[#0A0D12] focus:border-b-2 focus:border-b-secondary outline-none font-body-sm text-body-sm text-on-surface transition-all">
+<option value="distributorship">Authorized District Distributorship Application</option>
+<option value="bulk-oem">Bulk OEM Sourcing / Private Label Packaging</option>
+<option value="retailer">Automotive Retailer / Workshop Supply</option>
+<option value="samples">Sample Evaluation / Technical CAD Request</option>
+<option value="export">International Export Bulk Inquiries</option>
+</select>
+</div>
+<!-- Message / Part Numbers -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Required Bearing Numbers / Expected Monthly Volume</label>
+<textarea class="w-full px-4 py-3 bg-surface-clean border border-hairline-border focus:border-[#0A0D12] focus:border-b-2 focus:border-b-secondary outline-none font-body-sm text-body-sm text-on-surface transition-all" placeholder="List specific part numbers (e.g., 6201-2RS, DAC3568, Gen-3 Hubs) or mention approximate monthly requirement in units..." rows="4"></textarea>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-4 bg-secondary hover:bg-secondary-container text-white font-label-caps text-label-caps uppercase tracking-widest transition-colors flex items-center justify-center gap-2 border border-secondary shadow-[0_4px_14px_rgba(220,38,38,0.35)]" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Submit B2B Inquiry</span>
+</button>
+<!-- Feedback notification state -->
+<div class="hidden p-4 bg-surface-clean border-l-4 border-secondary text-primary font-body-sm mt-4 border border-hairline-border" id="formFeedback">
+<div class="flex items-center gap-2 font-bold font-headline-sm uppercase text-secondary">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Inquiry Logged (Ref #RLX-REQ-9042)</span>
+</div>
+<p class="mt-1 text-on-surface-variant text-[13px]">
+Thank you. Your commercial requirement has been routed directly to our Regional Commercial Manager. Our team will contact your provided mobile within 4 working hours.
+</p>
+</div>
+</form>
+</div>
+<!-- Right Column: Priority Desk & Verified Corporate Nodes -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Instant WhatsApp Desk Card -->
+<div class="bg-[#0A0D12] text-white p-6 md:p-8 border-t-2 border-secondary border-x border-b border-[#232B3A] shadow-xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary text-[32px]">chat</span>
+<div>
+<span class="font-label-mono text-[10px] text-secondary tracking-widest uppercase font-bold">INSTANT WHOLESALE CHAT</span>
+<h4 class="font-headline-sm text-headline-sm uppercase text-white font-bold">WhatsApp B2B Priority Desk</h4>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-[#94A3B8] mb-6 leading-relaxed">
+Need immediate rate verification or checking ready stock dispatch status for urgent container or parcel orders? Connect directly with our dispatch supervisors.
+</p>
+<a class="w-full inline-flex items-center justify-center gap-2 bg-secondary hover:bg-secondary-container text-white px-6 py-4 font-label-caps text-label-caps uppercase tracking-wider transition-colors shadow-md border border-secondary" href="https://wa.me/919890121333?text=Hello%20ROLLNEX%20Team,%20I%20am%20interested%20in%20bearing%20pricing%20and%20distributorship." rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>Chat on WhatsApp: +91 9890121333</span>
+</a>
+</div>
+<!-- Headquarters, Regional Office & Plant Locations -->
+<div class="bg-white p-6 md:p-8 border border-hairline-border space-y-4 shadow-sm">
+<h4 class="font-label-caps text-label-caps uppercase text-secondary tracking-widest border-b border-hairline-border pb-2 font-bold">
+Corporate Headquarters &amp; Logistics Depots
+</h4>
+<div class="space-y-4 font-body-sm text-body-sm text-on-surface">
+<!-- Pune HQ -->
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">apartment</span>
+<div>
+<div class="font-bold text-[#0A0D12] uppercase font-headline-sm text-[14px]">Corporate Headquarters (Pune HQ)</div>
+<div class="text-on-surface-variant mt-0.5">#204 Sapphire Chambers, First Floor, Suite # 1316, Baner Road, Baner, Pune - 411045</div>
+<div class="font-label-mono text-[12px] text-[#0A0D12] mt-1 font-bold">Direct Phone: 020-67320448</div>
+</div>
+</div>
+<!-- Jalgaon Plant -->
+<div class="flex items-start gap-3 pt-3 border-t border-hairline-border">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">factory</span>
+<div>
+<div class="font-bold text-[#0A0D12] uppercase font-headline-sm text-[14px]">Manufacturing Plant / Production Facility</div>
+<div class="text-on-surface-variant mt-0.5">Plot no 121 &amp; 122 behind S-sector (S-25) MIDC Area, Ajintha Road, Jalgaon - 425003</div>
+<div class="font-label-mono text-[12px] text-[#0A0D12] mt-1 font-bold">Tech Desk: +91 9890121333</div>
+</div>
+</div>
+<!-- Jalgaon Regional Office -->
+<div class="flex items-start gap-3 pt-3 border-t border-hairline-border">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">domain</span>
+<div>
+<div class="font-bold text-[#0A0D12] uppercase font-headline-sm text-[14px]">Jalgaon Regional Office</div>
+<div class="text-on-surface-variant mt-0.5">Shivalaya, Plot No. 64, Gat No. 432, Behind Toyota Showroom &amp; Next to Sunshine Agri, Bhusawal Road, Jalgaon - 425309</div>
+<div class="font-label-mono text-[12px] text-[#0A0D12] mt-1 font-bold">Office Desk &amp; WhatsApp: +91 9890121333</div>
+</div>
+</div>
+<!-- Emails -->
+<div class="flex items-start gap-3 pt-3 border-t border-hairline-border">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">mail</span>
+<div>
+<div class="font-bold text-[#0A0D12] uppercase font-headline-sm text-[14px]">Commercial Email Channels</div>
+<div class="text-on-surface-variant font-label-mono text-[12px]">oem@rollnexbearings.com</div>
+<div class="text-on-surface-variant font-label-mono text-[12px]">dealer.support@rollnexbearings.com</div>
+</div>
+</div>
+</div>
+<!-- Central Warehouse Hours -->
+<div class="p-3 bg-surface-clean border border-hairline-border font-label-mono text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>CENTRAL WAREHOUSE DISPATCH:</span>
+<span class="font-bold text-[#0A0D12]">MON - SAT (08:00 - 20:00 IST)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-[#0A0D12] text-white border-t border-[#232B3A]"><div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin pt-margin pb-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter border-b border-[#1E2633] pb-margin"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-3"><img alt="ROLLNEX Brand Logo" class="h-8 w-auto object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida/ALJJyrB5x85KfHmn_yIjQhlb1Np7IHlbDUdglrQrLergfiJ_LNwIfwUFAfBRDs_SWkbmosXOq8HpvMQ6g_fgcOSxAzP-7UnGrye0e5IUdOa2_uch8DfljEjS7RfdOWhMj8ReIDcQrHaScmxaKxdiPs_RDSfTstbyRg2tlnFnjHcO5eCxBA-vADoV86ZgurG8LgH9wwe4MSlMuYb1-2smmBgS3OUhuiiPdkqhQzgfrySwNDl5"/><span class="font-headline-sm text-headline-sm uppercase text-white tracking-tight font-extrabold">ROLLNEX</span></div><p class="font-body-md text-body-md text-[#94A3B8] max-w-sm leading-relaxed">ROLLNEX – Complete Bearing Solutions across automotive, industrial, agricultural, electrical, engineering, and heavy machinery applications. Precision-engineered for extreme durability, peak efficiency, and international standards.</p><div class="flex flex-wrap gap-2 pt-space-xs"><span class="font-label-mono text-[11px] bg-[#12161F] border border-[#232B3A] text-white px-2.5 py-1">ISO 9001:2015</span><span class="font-label-mono text-[11px] bg-[#12161F] border border-[#232B3A] text-white px-2.5 py-1">IATF 16949:2016</span><span class="font-label-mono text-[11px] bg-[#12161F] border border-secondary/30 text-secondary px-2.5 py-1 font-bold">ABEC-5 / DIN P5</span></div></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><h3 class="font-label-caps text-label-caps uppercase text-secondary tracking-widest font-bold">Quick Navigation</h3><div class="flex flex-col gap-2 font-body-sm text-body-sm"><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="home" href="#">Home</a><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="about-us" href="#">About Us</a><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="applications" href="#applications-section">Applications</a><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="quality-assurance" href="#quality-specs">Quality Assurance</a><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="become-a-distributor" href="#become-a-distributor">Become a Distributor</a><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="careers" href="#">Careers</a></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><h3 class="font-label-caps text-label-caps uppercase text-secondary tracking-widest font-bold">Product Categories</h3><div class="flex flex-col gap-2 font-body-sm text-body-sm"><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="two-wheeler-bearings" href="#product-portfolio">Two-Wheeler Series</a><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="four-wheeler-bearings" href="#product-portfolio">Four-Wheeler Applications</a><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="wheel-hub-assemblies" href="#product-portfolio">Wheel Hub Units (GEN 1/2/3)</a><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="commercial-vehicle-bearings" href="#product-portfolio">Commercial Vehicle Heavy-Duty</a><a class="text-[#94A3B8] hover:text-white transition-colors" data-path="industrial-bearings" href="#product-portfolio">Heavy Industrial Rotational</a></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><h3 class="font-label-caps text-label-caps uppercase text-secondary tracking-widest font-bold">Direct B2B Contact</h3><div class="flex flex-col gap-3 font-body-sm text-body-sm text-[#94A3B8]"><div class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">business</span><span>Corp HQ: #204 Sapphire Chambers, Suite # 1316, Baner Road, Baner, Pune - 411045</span></div><div class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">factory</span><span>Plant: Plot no 121 &amp; 122 behind S-sector (S-25) midc area ajintha road jalgaon 425003</span></div><div class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">domain</span><span>Jalgaon Office: Shivalaya, Plot No. 64, Gat No. 432, Behind Toyota Showroom &amp; Next to Sunshine Agri, Bhusawal Road, Jalgaon - 425309</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-secondary shrink-0">call</span><span class="font-label-mono text-label-mono text-white font-bold">020-67320448</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-secondary shrink-0">mail</span><span class="font-label-mono text-label-mono text-white">oem@rollnexbearings.com</span></div><a class="inline-flex items-center justify-center gap-2 bg-[#12161F] hover:bg-secondary text-white border border-[#232B3A] hover:border-secondary px-3 py-2 font-label-caps text-label-caps uppercase tracking-wider transition-colors mt-2" href="https://wa.me/919890121333" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px] text-secondary">chat</span>WhatsApp Support (+91 9890121333)</a></div></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-label-mono text-label-mono text-[#94A3B8] text-[11px]"><p>© 2025 ROLLNEX BEARINGS LTD. ALL RIGHTS RESERVED. TIER-1 PRECISION KINEMATICS DIVISION.</p><div class="flex items-center gap-space-md"><a class="hover:text-white transition-colors" href="#">LINKEDIN</a><a class="hover:text-white transition-colors" href="#">INDIAMART</a><a class="hover:text-white transition-colors" href="#">YOUTUBE</a><a class="hover:text-white transition-colors" data-path="privacy-policy" href="#">PRIVACY</a></div></div></div></footer></body></html>

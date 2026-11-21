@@ -1,0 +1,21 @@
+# Operating System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Development & Local Server files
+server.rb
+start_server.sh
+*.log
+
+# Deployment & Build artifacts
+.vercel
+node_modules/
+
+# Temporary / Scratch directories
+.gemini/
+.system_generated/
