@@ -56,11 +56,9 @@ function initStickyHeader() {
 
   window.addEventListener("scroll", () => {
     if (window.scrollY > 20) {
-      header.classList.add("shadow-2xl", "bg-slate-black/98");
-      header.classList.remove("bg-slate-black/90");
+      header.classList.add("shadow-2xl");
     } else {
-      header.classList.remove("shadow-2xl", "bg-slate-black/98");
-      header.classList.add("bg-slate-black/90");
+      header.classList.remove("shadow-2xl");
     }
   });
 }
