@@ -183,29 +183,63 @@
             <span>Products</span>
             <span class="material-symbols-outlined text-[16px] text-slate-500 group-hover:rotate-180 transition-transform">expand_more</span>
           </a>
-          <div class="nav-dropdown-menu absolute top-full left-0 hidden group-hover:block bg-[#0A0D12] border border-slate-700 shadow-2xl min-w-[320px] py-3 z-[100]" style="background-color: #0A0D12 !important;">
+          <div class="nav-dropdown-menu absolute top-full left-0 hidden group-hover:block bg-[#0A0D12] border border-slate-700 shadow-2xl min-w-[340px] py-3 z-[100]" style="background-color: #0A0D12 !important;">
             <div class="px-4 py-1 text-[9px] font-mono text-cold-slate tracking-widest uppercase border-b border-slate-800 mb-2">Core Product Categories</div>
-            <a class="flex items-center gap-2.5 px-4 py-2 text-xs text-white hover:bg-slate-800 transition-colors font-bold" href="products.html?brand=rollnex">
-              <span class="font-mono text-precision-crimson font-bold">1.</span>
-              <img src="assets/images/rollnex-logo.png" alt="ROLLNEX" class="h-3.5 w-auto object-contain" />
-              <span>Bearings (ROLLNEX Range)</span>
+            
+            <!-- 1. Bearings -->
+            <a class="flex items-start gap-3 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-slate-800 transition-colors" href="products.html?brand=rollnex">
+              <span class="font-mono font-bold text-precision-crimson text-xs mt-0.5">1.</span>
+              <div class="flex-1">
+                <div class="font-bold text-white uppercase flex items-center justify-between">
+                  <span>Bearings</span>
+                  <span class="text-[10px] font-mono text-cold-slate font-normal">ROLLNEX</span>
+                </div>
+                <span class="text-[10px] text-slate-400 normal-case block">Deep Groove, Tapered, Wheel Hub, Cylindrical, Spherical, Needle</span>
+              </div>
             </a>
-            <a class="flex items-center gap-2.5 px-4 py-2 text-xs text-white hover:bg-slate-800 transition-colors font-bold" href="products.html?brand=clutrex">
-              <span class="font-mono text-precision-crimson font-bold">2.</span>
-              <img src="assets/images/clutrex-logo.png" alt="CLUTREX" class="h-3.5 w-auto object-contain" />
-              <span>Clutches (CLUTREX Plates &amp; Kits)</span>
+
+            <!-- 2. Clutches -->
+            <a class="flex items-start gap-3 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-slate-800 transition-colors" href="products.html?brand=clutrex">
+              <span class="font-mono font-bold text-precision-crimson text-xs mt-0.5">2.</span>
+              <div class="flex-1">
+                <div class="font-bold text-white uppercase flex items-center justify-between">
+                  <span>Clutches</span>
+                  <span class="text-[10px] font-mono text-cold-slate font-normal">CLUTREX</span>
+                </div>
+                <span class="text-[10px] text-slate-400 normal-case block">Motorcycle, Sportbike &amp; Scooter Friction Plates &amp; Kits</span>
+              </div>
             </a>
-            <a class="flex items-center gap-2.5 px-4 py-2 text-xs text-white hover:bg-slate-800 transition-colors font-bold" href="brands.html#future-levers">
-              <span class="font-mono text-precision-crimson font-bold">3.</span>
-              <span class="material-symbols-outlined text-[15px] text-amber-400">tune</span>
-              <span>Brake and Clutch Levers (2W Controls)</span>
+
+            <!-- 3. Brake and Clutch Levers -->
+            <a class="flex items-start gap-3 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-slate-800 transition-colors" href="products.html?category=brake-and-clutch-levers">
+              <span class="font-mono font-bold text-precision-crimson text-xs mt-0.5">3.</span>
+              <div class="flex-1">
+                <div class="font-bold text-white uppercase flex items-center justify-between">
+                  <span>Brake and Clutch Levers</span>
+                  <span class="text-[10px] font-mono text-amber-400 font-normal">2W CONTROLS</span>
+                </div>
+                <span class="text-[10px] text-slate-400 normal-case block">Forged Aluminum CNC Levers &amp; Control Assemblies</span>
+              </div>
             </a>
-            <div class="border-t border-slate-800 my-1"></div>
-            <a class="block px-4 py-1.5 text-xs text-slate-300 hover:text-white hover:bg-slate-800" href="products.html">Complete Master Catalogue (All Items)</a>
-            <a class="block px-4 py-1.5 text-xs text-slate-300 hover:text-white hover:bg-slate-800" href="products.html?category=wheel-hub-bearings">Wheel Hub Units (Gen 1-3)</a>
-            <a class="flex items-center justify-between px-4 py-2 text-xs text-emerald-400 hover:text-emerald-300 hover:bg-slate-800 border-t border-slate-800/60" href="products.html#special-size-custom-engineering">
-              <span>Special Sizes &amp; Custom OEM</span>
-              <span class="text-[9.5px] font-mono bg-precision-crimson/20 border border-precision-crimson text-precision-crimson px-1.5 py-0.5 font-bold">CUSTOM</span>
+
+            <!-- 4. Special Size Bearings -->
+            <a class="flex items-start gap-3 px-4 py-2.5 text-xs text-slate-200 hover:text-white hover:bg-slate-800 transition-colors border-t border-slate-800/80 mt-1" href="products.html?category=special-size-bearings">
+              <span class="font-mono font-bold text-emerald-400 text-xs mt-0.5">★</span>
+              <div class="flex-1">
+                <div class="font-bold text-white uppercase flex items-center justify-between">
+                  <span>Special Size Bearings</span>
+                  <span class="text-[9px] font-mono bg-precision-crimson/20 border border-precision-crimson text-precision-crimson px-1.5 py-0.2 font-bold">CUSTOM OEM</span>
+                </div>
+                <span class="text-[10px] text-slate-400 normal-case block">Non-Standard Dimensions, Custom Bore &amp; Specialized Engineering</span>
+              </div>
+            </a>
+
+            <div class="border-t border-slate-800 my-1.5"></div>
+
+            <!-- Complete Master Catalogue -->
+            <a class="flex items-center justify-between px-4 py-2 text-xs text-slate-300 hover:text-white hover:bg-slate-800 font-mono tracking-wider transition-colors" href="products.html">
+              <span class="uppercase text-[11px] font-bold">Complete Master Catalogue</span>
+              <span class="material-symbols-outlined text-[14px] text-precision-crimson">arrow_forward</span>
             </a>
           </div>
         </div>
@@ -269,18 +303,18 @@
         <div class="pl-4 space-y-2 font-mono text-[11px] text-slate-400 border-l border-slate-800">
           <a class="flex items-center gap-2 hover:text-white" href="products.html?brand=rollnex">
             <span class="text-precision-crimson font-bold">1.</span>
-            <span>Bearings (Complete Range)</span>
+            <span>Bearings (ROLLNEX Range)</span>
           </a>
           <a class="flex items-center gap-2 hover:text-white" href="products.html?brand=clutrex">
             <span class="text-precision-crimson font-bold">2.</span>
-            <span>Clutches (Friction Systems)</span>
+            <span>Clutches (CLUTREX Plates &amp; Kits)</span>
           </a>
-          <a class="flex items-center gap-2 hover:text-white" href="brands.html#future-levers">
+          <a class="flex items-center gap-2 hover:text-white" href="products.html?category=brake-and-clutch-levers">
             <span class="text-precision-crimson font-bold">3.</span>
             <span>Brake &amp; Clutch Levers</span>
           </a>
-          <a class="block text-emerald-400 hover:text-emerald-300 pt-1" href="products.html#special-size-custom-engineering">
-            → Special Sizes &amp; Custom OEM
+          <a class="block text-emerald-400 hover:text-emerald-300 pt-1" href="products.html?category=special-size-bearings">
+            ★ Special Size Bearings &amp; Custom OEM
           </a>
         </div>
         <a class="text-slate-300 hover:text-white transition-colors" href="quality.html">Quality Assurance</a>
