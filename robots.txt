@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://patilandson.in/sitemap.xml
+Sitemap: https://patilandsons.in/sitemap.xml
