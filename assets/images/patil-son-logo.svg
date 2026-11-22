@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <!-- Industrial Precision Nameplate Background -->
+  <rect width="280" height="64" rx="3" fill="#0A0D12" stroke="#232B3A" stroke-width="1.5"/>
+  <!-- Precision Red Accent Indicator -->
+  <rect x="14" y="15" width="5" height="34" fill="#DC2626"/>
+  <!-- Telemetry Corner Mark -->
+  <path d="M266 12L272 12L272 18" stroke="#DC2626" stroke-width="1.5" stroke-linecap="square"/>
+  <path d="M272 46L272 52L266 52" stroke="#475569" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- Brand Typography -->
+  <text x="29" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" font-size="21" font-weight="900" letter-spacing="3" fill="#FFFFFF">PATIL &amp; SON</text>
+  <!-- Division Subtitle -->
+  <text x="30" y="50" font-family="'Courier New', Courier, monospace" font-size="9" font-weight="700" letter-spacing="2.5" fill="#94A3B8">INDUSTRIAL SYSTEMS</text>
+</svg>

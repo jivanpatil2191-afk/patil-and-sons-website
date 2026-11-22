@@ -263,7 +263,7 @@ function renderFilteredProducts() {
         brandLogoSrc = "assets/images/clutrex-logo.png";
         brandAccentColor = "border-precision-crimson/50";
       } else if (product.brand === "PATIL & SON") {
-        brandLogoSrc = "https://lh3.googleusercontent.com/aida/ALJJyrDtcBJiPp-3CsA7pelgymppLNRSWsQjYtIctqsT0nDKl8b06j__2OSsL_thcXFySy1Cl6ZKtszur9T1l_2Zj-IlAV9auiqV2Xdl-PXIzkaUyRG_KNLW_UtzW0kBTUH5pTPVkFsu3FZpxW3Ch75o3pTQDAV1DLBzIWPYs3x5H6fCbm-YD23Gw_LMYz6vAD8teluXv1VUoGPAodViiSJBq5rlgutsofXyxl6GhECyBX5O";
+        brandLogoSrc = "assets/images/patil-son-logo.svg";
         brandAccentColor = "border-amber-500/50";
       }
       const directWaMsg = encodeURIComponent(
