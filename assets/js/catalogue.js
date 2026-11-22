@@ -206,9 +206,13 @@ function renderFilteredProducts() {
     // Category filter
     if (currentFilter.category !== "all") {
       const matchExact = p.categorySlug === currentFilter.category;
-      const matchMotorcycleGroup = currentFilter.category === "motorcycle-clutch-plates" && 
-        (p.categorySlug === "regular-motorcycle-clutch-plates" || p.categorySlug === "sportbike-clutch-plates" || p.categorySlug === "motorcycle-clutch-plates");
-      if (!matchExact && !matchMotorcycleGroup) {
+      const matchMotorcycleGroup = (currentFilter.category === "motorcycle-clutch-plates" || currentFilter.category === "clutch-plates" || currentFilter.category === "clutches") && 
+        (p.brandSlug === "clutrex" || p.categorySlug.includes("clutch") || (p.category && p.category.toLowerCase().includes("clutch")));
+      const matchBearingsGroup = (currentFilter.category === "bearings") &&
+        (p.brandSlug === "rollnex" || p.categorySlug.includes("bearing") || (p.category && p.category.toLowerCase().includes("bearing")));
+      const matchLeversGroup = (currentFilter.category === "bike-levers" || currentFilter.category === "levers" || currentFilter.category === "brake-and-clutch-levers") &&
+        p.categorySlug === "brake-and-clutch-levers";
+      if (!matchExact && !matchMotorcycleGroup && !matchBearingsGroup && !matchLeversGroup) {
         return false;
       }
     }
