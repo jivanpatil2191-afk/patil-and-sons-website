@@ -1,6 +1,6 @@
 /**
  * PATIL & SON - Enterprise Platform Script
- * Official Domain: https://patilandson.in
+ * Official Domain: https://patilandsons.in
  * Handles Navigation, Mobile Drawer, RFQ Modals, WhatsApp Auto-generation, Form Validations
  */
 
