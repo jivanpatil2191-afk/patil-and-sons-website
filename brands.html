@@ -256,19 +256,107 @@
   <main class="w-full">
 
     <!-- PAGE HERO -->
-    <section class="bg-slate-black text-white py-20 border-b border-slate-800 relative overflow-hidden">
+    <section class="bg-slate-black text-white py-16 sm:py-20 border-b border-slate-800 relative overflow-hidden">
       <div class="absolute inset-0 blueprint-grid-dark opacity-70 pointer-events-none"></div>
       <div class="w-full px-4 sm:px-6 md:px-8 lg:px-10 relative z-10">
-        <div class="max-w-3xl space-y-4">
-          <div class="inline-flex items-center gap-2 font-mono text-xs text-precision-crimson font-bold uppercase tracking-widest">
-            <span class="w-2 h-2 bg-precision-crimson"></span>PATIL &amp; SON &middot; MULTI-BRAND ARCHITECTURE
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Left Column: Narrative & Brand Architecture -->
+          <div class="lg:col-span-6 xl:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 font-mono text-xs text-precision-crimson font-bold uppercase tracking-widest">
+              <span class="w-2 h-2 bg-precision-crimson"></span>PATIL &amp; SON &middot; MULTI-BRAND ARCHITECTURE
+            </div>
+            <h1 class="font-headline text-3xl sm:text-4xl xl:text-5xl font-extrabold uppercase tracking-tight leading-tight">
+              Specialized Brand Divisions. Unified Engineering Excellence.
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              PATIL &amp; SON functions as the parent holding and manufacturing backbone. We maintain complete brand separation between our dedicated bearing division (<strong>ROLLNEX</strong>), our friction clutch division (<strong>CLUTREX</strong>), and our precision control levers division, assuring specialized engineering focus and clear distributor positioning.
+            </p>
+            
+            <!-- Quick Division Links / Status Badges -->
+            <div class="flex flex-wrap gap-2.5 pt-2 font-mono text-xs">
+              <a href="#rollnex-division" class="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-3 py-1.5 text-white transition-colors">
+                <span class="text-precision-crimson font-bold">1.</span>
+                <span>ROLLNEX Bearings</span>
+                <span class="text-slate-400 text-[10px]">↓</span>
+              </a>
+              <a href="#clutrex-division" class="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-3 py-1.5 text-white transition-colors">
+                <span class="text-precision-crimson font-bold">2.</span>
+                <span>CLUTREX Clutches</span>
+                <span class="text-slate-400 text-[10px]">↓</span>
+              </a>
+              <a href="#future-levers" class="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 px-3 py-1.5 text-white transition-colors">
+                <span class="text-amber-400 font-bold">3.</span>
+                <span>2W Levers</span>
+                <span class="text-slate-400 text-[10px]">↓</span>
+              </a>
+            </div>
           </div>
-          <h1 class="font-headline text-3xl sm:text-5xl font-extrabold uppercase tracking-tight leading-tight">
-            Specialized Brand Divisions. Unified Engineering Excellence.
-          </h1>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            PATIL &amp; SON functions as the parent holding and manufacturing backbone. We maintain complete brand separation between our dedicated bearing division (<strong>ROLLNEX</strong>) and our friction clutch division (<strong>CLUTREX</strong>), assuring specialized engineering focus and clear distributor positioning.
-          </p>
+
+          <!-- Right Column: Realistic Multi-Image Division Showcase -->
+          <div class="lg:col-span-6 xl:col-span-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              
+              <!-- Image Card 1: ROLLNEX Precision Bearings -->
+              <a href="#rollnex-division" class="group relative bg-slate-900/80 border border-slate-800 overflow-hidden hover:border-precision-crimson/80 transition-all duration-300 shadow-2xl block">
+                <div class="h-44 sm:h-48 overflow-hidden bg-black/60 relative">
+                  <img src="assets/images/rollnex-bearings-showcase.png" alt="ROLLNEX Precision Automotive Bearings" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                  <div class="absolute top-2.5 left-2.5">
+                    <span class="inline-flex items-center gap-1.5 bg-black/85 border border-slate-700/80 px-2 py-0.5 text-[9.5px] font-mono text-precision-crimson font-bold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-precision-crimson"></span>DIVISION 01
+                    </span>
+                  </div>
+                  <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between font-mono text-[10.5px] text-white">
+                    <span class="font-bold tracking-wide">ROLLNEX BEARINGS</span>
+                    <span class="text-slate-400 text-[9.5px]">ABEC-5 / DIN 625</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Image Card 2: CLUTREX Friction Clutch Systems -->
+              <a href="#clutrex-division" class="group relative bg-slate-900/80 border border-slate-800 overflow-hidden hover:border-precision-crimson/80 transition-all duration-300 shadow-2xl block">
+                <div class="h-44 sm:h-48 overflow-hidden bg-black/60 relative">
+                  <img src="assets/images/clutrex-clutch-showcase.png" alt="CLUTREX Friction Clutch Systems" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                  <div class="absolute top-2.5 left-2.5">
+                    <span class="inline-flex items-center gap-1.5 bg-black/85 border border-slate-700/80 px-2 py-0.5 text-[9.5px] font-mono text-precision-crimson font-bold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-precision-crimson"></span>DIVISION 02
+                    </span>
+                  </div>
+                  <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between font-mono text-[10.5px] text-white">
+                    <span class="font-bold tracking-wide">CLUTREX CLUTCH</span>
+                    <span class="text-slate-400 text-[9.5px]">JASO MA2 SPEC</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- Image Card 3: 2W Controls (Span 2) -->
+              <a href="#future-levers" class="sm:col-span-2 group relative bg-slate-900/80 border border-slate-800 overflow-hidden hover:border-amber-400/80 transition-all duration-300 shadow-2xl block">
+                <div class="h-28 sm:h-32 overflow-hidden bg-black/60 relative flex items-center">
+                  <img src="assets/images/brake-clutch-levers.png" alt="Forged Brake and Clutch Levers" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                  <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/70 to-transparent"></div>
+                  <div class="absolute inset-0 p-3.5 sm:p-4 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1.5 bg-black/85 border border-slate-700/80 px-2 py-0.5 text-[9.5px] font-mono text-amber-400 font-bold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>DIVISION 03
+                      </span>
+                      <span class="text-[9.5px] font-mono text-cold-slate uppercase">2W CONTROL SYSTEMS</span>
+                    </div>
+                    <div class="flex items-end justify-between">
+                      <div>
+                        <div class="font-headline text-xs sm:text-sm font-bold uppercase text-white tracking-wide">Forged Brake &amp; Clutch Levers</div>
+                        <div class="text-[10px] font-mono text-slate-400">CNC Machined 6061-T6 Aluminum · Motorcycle Controls</div>
+                      </div>
+                      <span class="text-[10px] font-mono text-amber-400 border border-amber-400/40 bg-amber-950/40 px-2 py-0.5">READY FOR RFQ →</span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
