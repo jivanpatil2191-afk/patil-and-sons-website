@@ -1,9 +1,10 @@
 /**
  * PATIL & SON - Central Structured Product Database
  * Parent Enterprise: PATIL & SON (patilandson.in)
- * Dedicated Brands:
- *   - ROLLNEX: Bearings Division (13 Categories)
- *   - CLUTREX: Friction & Clutch Systems Division (3 Categories)
+ * Dedicated Brands & Core Product Categories:
+ *   1. BEARINGS: ROLLNEX Bearings Division (13 Categories + Special Sizes)
+ *   2. CLUTCHES: CLUTREX Friction & Clutch Systems Division (Regular, Sportbike, Scooter)
+ *   3. BRAKE & CLUTCH LEVERS: PATIL & SON Two-Wheeler Control Systems Division
  * 
  * Note: Specifications, dimensions, and compatibility are strictly aligned with
  * industrial standards (DIN/ISO/JIS). Missing custom details are marked as
@@ -1127,6 +1128,78 @@ const PRODUCTS_DATA = [
     compatibility: [
       "Manufactured to customer CAD drawing or physical sample",
       "Universal fitment for bespoke OEM shafts and housings"
+    ],
+    featured: true
+  },
+
+  // =========================================================================
+  // PATIL & SON - 3. BRAKE AND CLUTCH LEVERS DIVISION (2W CONTROL SYSTEMS)
+  // =========================================================================
+  {
+    id: "patil-forged-clutch-lever-assembly",
+    name: "PATIL & SON Forged Two-Wheeler Clutch Lever Assembly",
+    brand: "PATIL & SON",
+    brandSlug: "patil-son",
+    category: "Brake and Clutch Levers",
+    categorySlug: "brake-and-clutch-levers",
+    applicationGroup: "two-wheeler",
+    image: "assets/images/brake-clutch-levers.png",
+    partNumber: "PS-LV-CL100",
+    dinIso: "IS 3175 / JIS D 4411 Control Standard",
+    tagline: "High-tensile forged 6061-T6 alloy lever with brass pivot bushing for low-effort clutch actuation.",
+    description: "Engineered from aerospace-grade forged aluminum alloy to resist bending and impact fracture. Features a precision CNC-reamed pivot bore fitted with an oil-impregnated sintered bronze bushing for smooth, play-free clutch pull and extended cable lifespan under arduous stop-and-go commuting.",
+    specs: {
+      "Material Grade": "Forged 6061-T6 Aluminum Alloy",
+      "Surface Treatment": "Hard Anodized Matte Black / Shot-Peened",
+      "Pivot Bushing": "Oil-Impregnated Sintered Bronze Bushing",
+      "Tensile Strength": "≥ 310 MPa Yield Strength",
+      "Cable Adjuster": "M8 Precision Threaded Quick-Adjuster Barrel",
+      "Ergonomic Profile": "Comfort Contour 4-Finger Lever Reach",
+      "Fatigue Life": "500,000 Actuation Cycles Tested"
+    },
+    applications: [
+      "Motorcycle handlebar cable-operated clutch systems",
+      "Standard and commercial commuter two-wheelers",
+      "Fleet delivery motorcycle fleets"
+    ],
+    compatibility: [
+      "Hero Splendor Plus, Passion Pro, HF Deluxe, Glamour",
+      "Bajaj Platina, Pulsar 125/150, Discover series",
+      "TVS Radeon, Star City Plus, Sport",
+      "Honda Shine 125, SP 125, Livo"
+    ],
+    featured: true
+  },
+  {
+    id: "patil-hydraulic-front-brake-lever",
+    name: "PATIL & SON Die-Cast Front Brake Lever & Yoke Unit",
+    brand: "PATIL & SON",
+    brandSlug: "patil-son",
+    category: "Brake and Clutch Levers",
+    categorySlug: "brake-and-clutch-levers",
+    applicationGroup: "two-wheeler",
+    image: "assets/images/brake-clutch-levers.png",
+    partNumber: "PS-LV-BR200",
+    dinIso: "JIS D 4411 / ISO 6742 Hydraulic Spec",
+    tagline: "Pressure die-cast master cylinder brake lever with controlled snap break point for rider safety.",
+    description: "Designed for front disc brake master cylinder assemblies. Features an engineered stress-relief notch that allows the lever tip to break away during a fall while leaving adequate lever body for emergency braking. Micro-ground pushrod contact point ensures instantaneous hydraulic pressure delivery.",
+    specs: {
+      "Material Grade": "High-Pressure Die-Cast ADC-12 Aluminum",
+      "Safety Feature": "Engineered Breakaway Snap-Off Notch",
+      "Pushrod Contact": "Micro-Polished Radius for Linear Hydraulic Push",
+      "Pivot Bolt Fit": "Precision Ground H7 Reamed Clearance",
+      "Finish": "Electrostatic Powder Coat / Chemical Passivation",
+      "Operating Temp": "-30°C to +120°C All-Weather Envelope"
+    },
+    applications: [
+      "Hydraulic front disc brake master cylinder assemblies",
+      "Motorcycles and high-capacity automatic scooters"
+    ],
+    compatibility: [
+      "Bajaj Pulsar 150/180/220, Avenger 160/220",
+      "TVS Apache RTR 160/180/200 4V",
+      "Yamaha FZ-S, MT-15, R15 V3/V4",
+      "Honda CB Unicorn 160, Hornet 2.0"
     ],
     featured: true
   }

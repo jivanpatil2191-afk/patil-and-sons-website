@@ -225,3 +225,28 @@ function showToast(message) {
 window.openProductRfq = openProductRfq;
 window.getWhatsAppUrl = getWhatsAppUrl;
 window.showToast = showToast;
+
+/**
+ * Homepage Category Filter (1. Bearings, 2. Clutches, 3. Brake & Clutch Levers)
+ */
+function filterHomeCategory(cat, btn) {
+  document.querySelectorAll('.home-cat-btn').forEach(b => {
+    b.classList.remove('active', 'bg-precision-crimson', 'text-white');
+    b.classList.add('bg-slate-800', 'text-slate-200');
+  });
+  if (btn) {
+    btn.classList.add('active', 'bg-precision-crimson', 'text-white');
+    btn.classList.remove('bg-slate-800', 'text-slate-200');
+  }
+
+  const cards = document.querySelectorAll('#homeFeaturedGrid > div');
+  cards.forEach(card => {
+    const cardCat = card.getAttribute('data-cat');
+    if (cat === 'all' || cardCat === cat) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+window.filterHomeCategory = filterHomeCategory;

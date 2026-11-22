@@ -163,7 +163,12 @@ function updateCatalogueBreadcrumbs() {
   if (currentFilter.brand && currentFilter.brand !== "all") {
     bcBrandSep.classList.remove("hidden");
     bcBrandLink.classList.remove("hidden");
-    const brandName = currentFilter.brand.toLowerCase() === "rollnex" ? "ROLLNEX Bearings" : "CLUTREX Clutch Systems";
+    let brandName = "ROLLNEX Bearings";
+    if (currentFilter.brand.toLowerCase() === "clutrex") {
+      brandName = "CLUTREX Clutch Systems";
+    } else if (currentFilter.brand.toLowerCase().includes("patil") || currentFilter.brand.toLowerCase().includes("lever")) {
+      brandName = "Brake & Clutch Levers";
+    }
     bcBrandLink.textContent = brandName;
     bcBrandLink.href = `products.html?brand=${encodeURIComponent(currentFilter.brand)}`;
   } else {
@@ -248,9 +253,15 @@ function renderFilteredProducts() {
   // Render cards
   grid.innerHTML = filtered
     .map((product) => {
-      const isRollnex = product.brand === "ROLLNEX";
-      const brandLogoSrc = isRollnex ? "assets/images/rollnex-logo.png" : "assets/images/clutrex-logo.png";
-      const brandAccentColor = isRollnex ? "border-slate-800" : "border-precision-crimson/50";
+      let brandLogoSrc = "assets/images/rollnex-logo.png";
+      let brandAccentColor = "border-slate-800";
+      if (product.brand === "CLUTREX") {
+        brandLogoSrc = "assets/images/clutrex-logo.png";
+        brandAccentColor = "border-precision-crimson/50";
+      } else if (product.brand === "PATIL & SON") {
+        brandLogoSrc = "https://lh3.googleusercontent.com/aida/ALJJyrDtcBJiPp-3CsA7pelgymppLNRSWsQjYtIctqsT0nDKl8b06j__2OSsL_thcXFySy1Cl6ZKtszur9T1l_2Zj-IlAV9auiqV2Xdl-PXIzkaUyRG_KNLW_UtzW0kBTUH5pTPVkFsu3FZpxW3Ch75o3pTQDAV1DLBzIWPYs3x5H6fCbm-YD23Gw_LMYz6vAD8teluXv1VUoGPAodViiSJBq5rlgutsofXyxl6GhECyBX5O";
+        brandAccentColor = "border-amber-500/50";
+      }
       const directWaMsg = encodeURIComponent(
         `Hello Patil & Son Team, I would like to inquire about ${product.name} (Part: ${product.partNumber}). Please share technical catalogue and distributor pricing.`
       );
