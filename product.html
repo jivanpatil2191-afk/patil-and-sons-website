@@ -5,7 +5,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title id="pageTitle">Product Specification Sheet | PATIL &amp; SON</title>
   <meta id="metaDesc" name="description" content="Detailed engineering specifications, dimensions, ISO/DIN standards, and compatibility matrix for PATIL &amp; SON components."/>
-  <link rel="canonical" href="https://patilandsons.in/product.html"/>
+  <link id="canonicalTag" rel="canonical" href="https://www.patilandsons.in/product"/>
 
   <!-- Google Fonts & Material Symbols -->
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -569,6 +569,12 @@
       document.title = `${currentProduct.name} | ${currentProduct.brand} | PATIL & SON`;
       const metaEl = document.getElementById("metaDesc");
       if (metaEl) metaEl.content = `${currentProduct.name} (${currentProduct.partNumber}). ${currentProduct.tagline} Conforms to ${currentProduct.dinIso}.`;
+
+      // Dynamic Canonical Self-Referencing
+      const canonicalEl = document.getElementById("canonicalTag");
+      if (canonicalEl) {
+        canonicalEl.href = `https://www.patilandsons.in/product?sku=${encodeURIComponent(currentProduct.id)}`;
+      }
 
       // Breadcrumbs
       const bcBrand = document.getElementById("bcBrand");
